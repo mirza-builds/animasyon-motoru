@@ -3,6 +3,9 @@ name: animation-engine
 description: The NoCodeHack animation engine. Makes animated 9:16 Shorts (toon bean characters, moving 3D camera, ink outline, motion blur, snow and powder effects, captions on the word times, sound) from a story, with Python and ModernGL. One agent does both jobs, director and developer. Use when the user types /animation-engine, says "use the animation-engine skill", or asks to install, check, write, voice, direct, render, review or fix an animated Short with this engine.
 ---
 
+<!-- Modified by the Turkish edition (animasyon-motoru), 2026-12-26: clone address in section 0, new section 5.
+     Original: NoCodeHack animation-engine, https://github.com/nocodehack/animation-engine, Apache License 2.0. -->
+
 # NoCodeHack animation engine
 
 You make animated Shorts in code. You do both jobs yourself: the **director** (story, voice, camera brief, review) and the
@@ -12,7 +15,8 @@ You make animated Shorts in code. You do both jobs yourself: the **director** (s
 - Read `engine-root.txt` next to this SKILL.md. Line 1 = engine root, line 2 = the Python to use. Call them ROOT and PY.
 - No such file: this SKILL.md sits in `<ROOT>/.claude/skills/animation-engine/` or `<ROOT>/.agents/skills/animation-engine/`,
   so ROOT is three folders up; PY is `<ROOT>/.venv/Scripts/python.exe` (Windows) or `<ROOT>/.venv/bin/python`.
-- Still nothing (the user only has this file): clone `https://github.com/nocodehack/animation-engine` into `./animation-engine`
+- Still nothing (the user only has this file): clone `https://github.com/GITHUB_HESAP/animasyon-motoru` into `./animasyon-motoru`
+  (the Turkish edition of `https://github.com/nocodehack/animation-engine`)
   and run the install (section 1).
 - Every command below is `PY -m engine ...` run with the working directory = ROOT. Story folders can live anywhere; pass their path.
   Use the user's current project folder: `./stories/<name>/`.
@@ -98,3 +102,17 @@ Deliver the full path of the mp4, its contact sheet and the check result.
 - Start small: draft before preview before final, one shot before the film.
 - Free-RAM: renders are heavy; one render at a time.
 - Treat cost as account-specific. Never extrapolate quotas across plans.
+
+## 5. Turkish edition (this repository)
+This is the Turkish edition of the NoCodeHack engine. With a Turkish-speaking user, talk and write the story in Turkish.
+- **Turkish captions:** the bundled Fredoka font has no ğ, ş or İ (empty boxes). Set `ENGINE_CAPTION_FONT` to a font file that
+  has them before `still`, `render` or `check`. macOS: `/System/Library/Fonts/Supplemental/Verdana Bold.ttf`,
+  Windows: `C:\Windows\Fonts\verdanab.ttf`, Linux: a DejaVu Sans Bold path. Unset = the original Fredoka captions.
+- **The user's own voice, no API:** `PY araclar/kendi_sesin.py stories/<name> <recording>` aligns the recording to
+  `script.txt` on this machine with faster-whisper (`PY -m pip install faster-whisper` once) and writes `voice.mp3` + `words.json`.
+  Read the listed differences back to the user. `--dene` only lists them.
+- **Does the film stand still?** `PY araclar/olc.py stories/<name>` lists runs of 3 s or more where the camera's look-at point
+  moves under 0.6 units per second inside one shot. No render needed. Run it before every full draft.
+- **Camera check without a render:** `PY araclar/kamera.py stories/<name>` prints the isolated jerk per shot with the same
+  limits as `check`.
+- Example: `examples/kayisi` (64 s, 15 shots, Turkish). It has no `voice.mp3`; the user records their own.

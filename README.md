@@ -1,129 +1,174 @@
+# Animasyon motoru (Türkçe sürüm)
+
+Bir hikayeden 9:16 animasyon Short çıkaran, kodla çalışan bir motor. Karakterler, kamera, ışık, altyazı ve ses efektleri Python ve ModernGL ile üretilir. Blender yok, elle çizim yok. Sahne kodunu Claude Code ya da Codex yazar, sen karelere bakıp karar verirsin.
+
+## Bu depo nedir
+
+Bu depo, [NoCodeHack'in animation-engine projesinin](https://github.com/nocodehack/animation-engine) Türkçe sürümü. Motoru NoCodeHack yazdı ve Apache 2.0 lisansıyla yayınladı. Bu sürüm o kodun üstüne beş şey ekler. Motorun geri kalanı özgün haliyle duruyor (6f31782 numaralı sürüm). Özgün İngilizce anlatım [README.en.md](README.en.md) dosyasında.
+
+## Bu sürümde ne farklı
+
+| Ek | Ne yapar | Dosya |
+| --- | --- | --- |
+| Türkçe altyazı | Motorun yazı tipinde ğ, ş ve İ yok, bu harfler boş kutu çıkıyor. `ENGINE_CAPTION_FONT` ile altyazı yazı tipini seçersin. | `engine/export/__init__.py` |
+| Kendi sesin | Kaydını senaryoya hizalar, `voice.mp3` ve `words.json` yazar. Bilgisayarında çalışır, ses bir yere gönderilmez. | `araclar/kendi_sesin.py` |
+| Duruş ölçümü | Filmin kaç saniye durduğunu sayar. Render gerekmez. | `araclar/olc.py` |
+| Kamera ölçümü | Motorun kamera sarsıntısı ölçümünü render beklemeden çalıştırır. | `araclar/kamera.py` |
+| Kayısı örneği | 64 saniyelik Türkçe bir Short'un sahne kodu, metni ve kelime saatleri. | `examples/kayisi/` |
+
+Motor kodunda değişen tek dosya `engine/export/__init__.py`. Değişen her dosyanın başında bunu söyleyen bir not var. Tam liste [NOTICE](NOTICE) dosyasında.
+
+## Kurulum
+
+Boş bir klasörde Claude Code'u aç ve şu satırı yapıştır:
+
 ```
-Install the animation-engine skill from github.com/nocodehack/animation-engine and check my setup.
+Install the animation-engine skill from github.com/GITHUB_HESAP/animasyon-motoru and check my setup.
 ```
 
-Paste the line above into **Claude Code** or **Codex** in an empty folder. It downloads the engine, installs what it needs and checks your setup (Python, GPU, FFmpeg). Then type **`/animation-engine`** in Claude Code, or say **"use the animation-engine skill"** in Codex.
+Claude depoyu indirir, paketleri kurar ve bilgisayarını kontrol eder. Sonunda bir tablo çıkar: Python, ekran kartı, FFmpeg ve ElevenLabs anahtarı. Son satır uyarı verebilir. Anahtar yalnızca yapay zeka sesi kullanacaksan gerekir. Kurulum bitince Claude Code'da `/animation-engine` yaz.
 
-<details>
-<summary><b>What the agent does</b> (or do it by hand)</summary>
+Elle kurmak istersen:
 
 ```
-git clone https://github.com/nocodehack/animation-engine
-cd animation-engine
-powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
+git clone https://github.com/GITHUB_HESAP/animasyon-motoru
+cd animasyon-motoru
 bash install.sh                                          # macOS / Linux
-```
-The installer makes a private `.venv`, installs `requirements.txt`, registers the skill for Claude Code (`~/.claude/skills/animation-engine`) and Codex (`~/.agents/skills/animation-engine`), and runs the setup check `python -m engine doctor`. The quick-test runs separately after setup.
-</details>
-
-<p align="center">
-  <img src="docs/img/banner.png" alt="NoCodeHack animation engine: one story in, an animated Short out" width="100%">
-</p>
-
-<!-- VIDEO_LINK: <p align="center"><b><a href="VIDEO_URL">▶ Watch how it works</a></b> &nbsp;·&nbsp; <b><a href="GUIDE_URL">Step-by-step guide + all five prompts (free, by email)</a></b></p> -->
-
-<table align="center">
-  <tr>
-    <td align="center"><img src="docs/img/tower.gif" width="240" alt="The bell tower: the cannon fires at dawn"><br><sub><b>Every sunrise</b> · the cannon on the bell tower</sub></td>
-    <td align="center"><img src="docs/img/flight.gif" width="240" alt="The skier carves one perfect turn"><br><sub><b>One perfect turn</b> · one camera move, no cut</sub></td>
-  </tr>
-</table>
-
-<p align="center"><sub>Frames from our avalanche Short, made with this engine: Python + ModernGL, no Blender, no hand animation.</sub></p>
-
----
-
-## How it works
-
-<img src="docs/img/how.png" alt="How it works: story in eight beats, voice with word times, camera brief, one test shot, review and measure" width="100%">
-
-The skill does both jobs, **director** and **developer**, so one agent is enough. Claude Code or Codex, whichever you have.
-
-1. **Story in eight beats.** A crazy action that is secretly smart, "you see" and the stakes, a doubter, a rival who looks smarter, escalation, the disaster, *"wait, what?"* with an everyday analogy, and a callback. Cast and world included.
-2. **Voice with word times.** The skill makes the voice through the ElevenLabs API and asks for the timestamps in the same call: every letter comes back with its time, and the engine groups them into words with a start and an end. Or supply a recording with word times. From here the voice is locked and the picture follows it.
-3. **Camera brief.** It picks the hardest shot and writes where the camera starts, what it follows, and where it must be on each word.
-4. **One test shot.** It codes that shot as a scene (`scene.py`), renders a 540 x 960 draft and waits for you.
-5. **Review, then measure.** One frame per second on a contact sheet, and one question: *where does the picture stop keeping up with the story?* Fixes are measured, not guessed.
-
-<img src="docs/img/sheet.jpg" alt="Contact sheet, one frame per second, seconds 36 to 41 of the avalanche Short" width="100%">
-
-## Give it a way to measure the mistake
-
-When an AI agent keeps making the same mistake, give it a number. `python -m engine check` measures:
-
-| Check | What it measures | Target |
-|---|---|---|
-| **head** | head **width against height** (two widths grow together when a face is stretched, so the test would pass) | the ratio in the character spec |
-| **rim** | the rim-light edge against the cheek beside it | at least **20 % brighter** |
-| **feet** | a planted foot on screen while the camera moves | under **2 px** of slip |
-| **camera** | speed, acceleration, jerk and rotation per frame | no isolated spikes |
-
-## Your own characters
-
-<img src="docs/img/cast.jpg" width="100%" alt="Dew, Pip and Ren waving from the same spot in a snowy clearing">
-
-<p align="center"><sub><b>Dew &nbsp; · &nbsp; Pip &nbsp; · &nbsp; Ren</b> &nbsp; / &nbsp; Same camera, same light, frame 108</sub></p>
-
-Give the skill a few reference pictures (or a description) per character. It builds them on the **same rig, camera and lighting**, then runs the same checks on them, starting with the quickest one: **are the feet still planted on the same spot?** `examples/character-swap` does it with Dew, Pip and Ren.
-
-## What's inside
-
-```
-engine/            the ModernGL engine: renderer, characters, environments, camera, lighting,
-                   animation, particles, audio (synth SFX + music), voice (ElevenLabs),
-                   export (captions + H.264), review (contact sheets), checks
-examples/
-  quick-test/      Dew and a surprise snowfall in two shots, six seconds
-  character-swap/  the same shot with Dew, Pip and Ren
-  avalanche/       the hardest shot of our avalanche Short, with its voice and word times
-prompts/           five basic prompts: story, voice, direction, test shot, review
-docs/              installation, workflow, custom characters, troubleshooting
-.claude/skills/    the skill for Claude Code      .agents/skills/  the same skill for Codex
-install.ps1        Windows installer              install.sh       macOS / Linux installer
+powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
 ```
 
-## Try the six-second story
+Kurulum `.venv` klasörü açar, `requirements.txt` paketlerini kurar ve `python -m engine doctor` komutunu çalıştırır. Aşağıdaki komutlarda `python` yerine `.venv/bin/python` (Windows'ta `.venv\Scripts\python.exe`) kullan.
 
-In Claude Code, type `/animation-engine render the quick-test`. In Codex, ask *Use the animation-engine skill to render the quick-test.* Dew hears a rumble in the clearing. Watch his expression just before the cut.
+Gerekenler: Python 3.10 ya da üstü, OpenGL 3.3 destekli bir ekran kartı, Claude Code ya da Codex. Özgün motor Windows'ta denenmişti. Bu sürümdeki örnek Apple M2 işlemcili bir MacBook'ta çalıştırıldı.
 
-[Setup](docs/installation.md) · [Direct a shot](docs/workflow.md) · [Change the cast](docs/custom-characters.md) · [Fix a failed check](docs/troubleshooting.md)
+## Hızlı başlangıç
 
-## Commands
-
-The skill uses the Python interpreter in `.venv` from the repository root.
+Önce motorla gelen altı saniyelik sahneyi dene:
 
 ```
-python -m engine doctor                                   check Python, GPU, FFmpeg, ElevenLabs key
-python -m engine voice stories/my-short --text script.txt make voice.mp3 + words.json (word times)
-python -m engine still stories/my-short --at 1.5 3 6     quick stills
-python -m engine render stories/my-short --quality draft  draft 540p / preview 1080p / final 4K
-python -m engine sheet stories/my-short/out/draft.mp4     contact sheet, one frame per second
-python -m engine check stories/my-short                   head / rim / feet / camera
+python -m engine render examples/quick-test --quality draft
 ```
 
-## Requirements
+Sonra Türkçe örneğe bak. Bu üç komut render beklemez ya da tek kare alır:
 
-- [Claude Code](https://claude.com/claude-code) **or** [Codex](https://developers.openai.com/codex), one is enough
-- Python 3.10+ (the installer puts everything else in a private `.venv`, including FFmpeg if you don't have it)
-- A GPU with OpenGL 3.3 (any recent NVIDIA, AMD or Intel; tested on Windows 11 with an RTX 3080 Ti laptop GPU)
-- For the voice: an [ElevenLabs](https://try.elevenlabs.io/m7d07a0chdsb) account (affiliate link). The free plan gives 10,000 credits a month, enough to try it. Or use your own recording.
+```
+python -m engine still examples/kayisi --at 2 14 51
+python araclar/olc.py examples/kayisi
+python araclar/kamera.py examples/kayisi
+```
 
-## What it costs
+Kendi Short'un için Claude Code'da `/animation-engine` yaz ve doğruluğunu kontrol ettiğin tek bir bilgi ver. Skill sırayla hikayeyi yazar, sesi bağlar, en zor sahneyi tek başına dener ve her adımda senden onay bekler.
 
-The engine is free. Choose one agent. Our creator estimates the avalanche experiment used about **3% of his weekly Codex allowance**, including both rendering approaches and the 4K master. That was one project on one account. Check your plan’s meter before and after the six-second draft to see your own usage. Rendering happens on your machine. Voice generation may cost extra.
+Komutlar:
 
-## FAQ
+```
+python -m engine doctor                                    kurulumu kontrol et
+python -m engine still stories/benim --at 1.5 3 6          tek kareler
+python -m engine render stories/benim --quality draft      taslak 540p / preview 1080p / final 4K
+python -m engine sheet stories/benim/out/draft.mp4         saniyede bir karelik tablo
+python -m engine check stories/benim                       kafa, kenar ışığı, ayak, kamera ölçümleri
+```
 
-**Who built it?** Claude and GPT-6.3 Astra, together, directed by NoCodeHack. You can run it with just one of them.
+## Türkçe altyazı
 
-**Do I need to know 3D or animation?** No. The agent writes the scene code and runs the checks; you judge the frames.
+Motorun yazı tipi Fredoka. İçinde ğ, ş, Ğ, Ş ve İ yok. "bağırdı" kelimesi "ba□ırdı" çıkar. Çözüm için render'dan önce Türkçe harfleri olan bir yazı tipi dosyası göster:
 
-**Does it work on Mac or Linux?** The engine ships `install.sh`, but we only tested it on Windows. Issues welcome.
+```
+export ENGINE_CAPTION_FONT="/System/Library/Fonts/Supplemental/Verdana Bold.ttf"    # macOS
+set ENGINE_CAPTION_FONT=C:\Windows\Fonts\verdanab.ttf                               # Windows
+```
 
-**Something failed?** See [`docs/troubleshooting.md`](docs/troubleshooting.md), or ask the agent: *"check my setup"*.
+Linux'ta DejaVu Sans Bold dosyasının yolunu yaz. Değişken boşsa motor özgün haliyle Fredoka kullanır. Depoya yeni yazı tipi dosyası eklenmedi. macOS'taki Arial Rounded Bold'da da ğ ve ş yok, onu seçme.
 
-## Licence
+Sahne başlığı ve tabela yazıları (`signs`) da aynı yazı tipini kullanır.
 
-Apache 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Use it, change it, make money with it. If you republish the engine itself, keep the `NOTICE` file. The caption font (Fredoka) is under the SIL Open Font License.
+## Kendi sesinle
 
-<p align="center"><sub>Made by <a href="https://www.youtube.com/@nocodehack">NoCodeHack</a></sub></p>
+Motorun kendi yolu ElevenLabs: ya sesi orada üretirsin ya da kaydını oraya gönderip kelime saatlerini alırsın. Bu sürümdeki araç aynı işi bilgisayarında yapar:
+
+```
+pip install faster-whisper
+python araclar/kendi_sesin.py stories/benim kayit.wav
+```
+
+Klasörde `script.txt` olmalı. Araç kaydı dinler, her kelimenin saatini bulur ve yazımı senaryodan alır. Okumadığın, fazla söylediğin ya da farklı duyulan yerleri saniyesiyle listeler. `--dene` eklersen dosya yazmaz, yalnızca bu listeyi gösterir. İlk çalıştırmada model iner (medium modeli yaklaşık 1,5 GB). Daha hızlı ama daha az doğru sonuç için `--model small` yaz.
+
+Kaydı önce temizle: tekrarları kes, gürültüyü al. Ses kilitlendikten sonra görüntü sese uyar, ses görüntüye uymaz.
+
+## Ölçüm araçları
+
+Motorun dört ölçümü var: kafa oranı, kenar ışığı, ayak kayması ve kamera sarsıntısı. Kayısı Short'unun ilk sürümü dördünü de geçti. Film yine de zayıftı, çünkü 64 saniyenin 32'sinde ekranda yeni bir şey olmuyordu. Motor bunu ölçmüyor.
+
+`araclar/olc.py` bunu ölçer. Her saniyede kameranın baktığı noktayı hesaplar. Aynı sahnede bu nokta saniyede 0,6 birimden az oynuyorsa o saniye duruyor sayılır. 3 saniye ve üstü duruşları listeler:
+
+```
+DURAN: 49-54 sn (5 sn) sahne=damla
+duran toplam: 14 sn | en uzun: 5 sn | kesme sayısı: 14
+```
+
+Kayısı Short'unda rakamlar şöyle değişti:
+
+| Sürüm | Duran süre | En uzun duruş | Kesme |
+| --- | --- | --- | --- |
+| v1 | 32 sn | 9 sn | 9 |
+| v2 | 23 sn | 5 sn | 11 |
+| v3 | 11 sn | 5 sn | 14 |
+| v6 (örnekteki sahne) | 14 sn | 5 sn | 14 |
+
+`araclar/kamera.py` her sahne için motorun kamera ölçümünü yazar. Sınırlar `python -m engine check` ile aynı: izole sarsıntı %5'in altında, izole dönüş 0,1 derecenin altında. Tam render beklemeden sonuç alırsın.
+
+## Sekiz adımlı hikaye formülü
+
+Formül özgün motordan geliyor. Örnekler kayısı hikayesinden.
+
+1. Saçma görünen ama akıllıca olan bir hareket. İlk üç saniye, soru değil görüntü. Adam don gecesinde ağaçlarına su sıkıyor.
+2. "Bakın" ve tehlikedeki şey, tek nefeste. Vadinin bir yıllık parası o çiçeklerde.
+3. İnanmayan biri ve bir espri. Komşu: "Ağaçları buzdolabına mı çeviriyorsun?"
+4. Daha akıllı görünen rakip. Kalabalık onu seçer. Sobacı komşu ve ateşin başındaki köy.
+5. Tırmanış, iki üç görüntüyle. Termometre eksi dörde iniyor, dallar buz tutuyor.
+6. Felaket rakibin başına gelir ve ekranda görünür. Rüzgar sobaların sıcağını götürüyor.
+7. "Bir dakika, nasıl yani?" ve gerçek mekanizma, evdeki bir eşyayla. Donan her damla minik bir soba.
+8. Baştaki bir ayrıntıya dönen son cümle. "Hortumun kaç metre?"
+
+Süre 55-65 saniye. Hikayede neyin gerçek, neyin uydurma olduğunu ayrı yazdır.
+
+## Sık yapılan hatalar
+
+Hepsi kayısı Short'u yapılırken yaşandı.
+
+Ölçek. İlk karelerde karakter 3,4 birim, ağaç 2,5 birim boyundaydı ve kamera kafaları kesiyordu. Tam render'dan önce `still` ile birkaç kare al.
+
+Altyazıda boş kutu. "bağırdı" kelimesinde ğ kutu çıktı. `ENGINE_CAPTION_FONT` ayarla.
+
+Ölçümler geçti diye filmi bitmiş saymak. İlk sürümde motorun dört ölçümü de geçti, ayak kayması 0,00008 pikseldi. Aynı sürümde çiçek karesi 4 saniye, buz karesi 10 saniye ekranda kaldı. `araclar/olc.py` çalıştır.
+
+Duruşu piksel farkıyla ölçmek. İlk deneme karelerin piksel farkına baktı ve 0 hata buldu. Kar yağıyor ve kamera hafifçe kayıyor, pikseller değişiyor ama ekrandaki şey aynı. Kameranın baktığı noktayı ölç.
+
+Kameranın bir nesnenin içinden geçmesi. 8. saniyede ekran 1 saniye turkuaz oldu, çünkü kamera bir çiçek topunun içinden geçti. Başka bir sahnede köylünün kafasının içinden geçti. Kamera yolunu dalların altına ya da kafaların üstüne al.
+
+Birbirine çok yakın iki kamera noktası. Bir sahnede iki nokta 0,02 saniye arayla duruyordu, çünkü biri sabit bir süreye, öbürü bir kelimeye bağlıydı ve seslendirmede çakıştılar. İzole sarsıntı %20 çıktı, sınır %5. Nokta kaydırılınca %0,41 oldu. `araclar/kamera.py` bunu render beklemeden gösterir.
+
+Bütün filmi tek ışıkla çekmek. İlk dört sürümde her sahne "night" idi ve kareler yan yana konunca hepsi aynı maviydi. İlk 27 saniye "dusk" yapıldı. Sahne başına tek kelime değişti.
+
+Bir sahne için eklenen nesneyi öbür sahnelerde unutmak. Açıklama sahnesi için eklenen dal başka bir sahnede adamın yüzünün önünden geçti, bir başkasında havada duran çıplak bir çubuk gibi göründü. Nesneyi yalnızca gereken sahnede çiz.
+
+Baştan yüksek kalitede render almak. 1943 karelik film M2 MacBook'ta 540x960 taslakta 3 dakika 16 saniye, 1080p'de 10 dakika 20 saniye sürdü. Önce taslak.
+
+## Depoda ne var
+
+```
+engine/            özgün motor (tek değişiklik: export/__init__.py)
+araclar/           bu sürümün üç aracı
+examples/kayisi/   bu sürümün Türkçe örneği
+examples/          quick-test, character-swap, avalanche: özgün motorun örnekleri
+prompts/ docs/     özgün motorun İngilizce istemleri ve belgeleri
+tests/             test_engine.py özgün, test_turkce.py bu sürümün
+```
+
+`docs/img` klasöründeki görseller ve `examples/avalanche` özgün projeye ait. Bu sayfada kullanılmadı.
+
+## Lisans
+
+Apache 2.0. [LICENSE](LICENSE) dosyası değişmedi. [NOTICE](NOTICE) dosyasında özgün proje ve bu sürümde değişenler yazıyor. Motoru yeniden yayınlarsan NOTICE dosyasını koru. Fredoka yazı tipi SIL Open Font License 1.1 ile lisanslı (`engine/fonts/OFL.txt`).
+
+Özgün motor: [github.com/nocodehack/animation-engine](https://github.com/nocodehack/animation-engine), yapan [NoCodeHack](https://www.youtube.com/@nocodehack).

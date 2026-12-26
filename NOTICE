@@ -7,3 +7,31 @@ Shorts made with the engine belong to their makers; no credit is required.
 
 The caption font engine/fonts/Fredoka.ttf is by The Fredoka Project Authors,
 licensed under the SIL Open Font License 1.1 (engine/fonts/OFL.txt).
+
+------------------------------------------------------------------------
+Turkish edition (animasyon-motoru)
+
+This repository is a modified edition of the NoCodeHack Animation Engine,
+https://github.com/nocodehack/animation-engine (commit 6f31782), prepared on
+2026-12-26. The engine was created by NoCodeHack; the notice above is kept
+unchanged and still applies. The edition is distributed under the same
+Apache License, Version 2.0.
+
+Changed in this edition:
+- engine/export/__init__.py: optional ENGINE_CAPTION_FONT environment
+  variable, so captions can use a font that has the Turkish letters.
+- .claude/skills/animation-engine/SKILL.md and
+  .agents/skills/animation-engine/SKILL.md: clone address, a section on
+  this edition's additions.
+- docs/installation.md, docs/troubleshooting.md: install address, one row
+  on Turkish captions.
+- README.md renamed to README.en.md; a new Turkish README.md.
+
+Added in this edition:
+- araclar/olc.py, araclar/kamera.py, araclar/kendi_sesin.py
+- examples/kayisi/ (scene.py, script.txt, words.json, story.md, README.md)
+- tests/test_turkce.py
+
+Every modified file carries a note that says so. The pictures in docs/img,
+the examples avalanche, character-swap and quick-test, and the NoCodeHack
+name and logo come from the original project.

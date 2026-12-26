@@ -1,18 +1,23 @@
+<!-- Modified by the Turkish edition (animasyon-motoru), 2026-12-26: install address and folder name.
+     Original: NoCodeHack animation-engine, https://github.com/nocodehack/animation-engine, Apache License 2.0. -->
+
 # Installation
+
+This is the Turkish edition of [NoCodeHack's animation-engine](https://github.com/nocodehack/animation-engine). The steps are the same as the original.
 
 ## The one-line way (recommended)
 Open Claude Code or Codex in a new, empty folder and paste:
 
 ```
-Install the animation-engine skill from github.com/nocodehack/animation-engine and check my setup.
+Install the animation-engine skill from github.com/GITHUB_HESAP/animasyon-motoru and check my setup.
 ```
 
-The agent clones this repo into `./animation-engine`, runs the installer and reads you the setup check.
+The agent clones this repo into `./animasyon-motoru`, runs the installer and reads you the setup check.
 
 ## By hand
 ```
-git clone https://github.com/nocodehack/animation-engine
-cd animation-engine
+git clone https://github.com/GITHUB_HESAP/animasyon-motoru
+cd animasyon-motoru
 powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
 bash install.sh                                          # macOS / Linux
 ```
@@ -35,7 +40,7 @@ Then: Claude Code `/animation-engine` (open a new session if the command is not 
 You get `examples/quick-test/out/draft.mp4`.
 
 ## Update
-`git pull` in the `animation-engine` folder, then run the installer again.
+`git pull` in the `animasyon-motoru` folder, then run the installer again.
 
 ## Project-local registration
 
