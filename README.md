@@ -23,7 +23,7 @@ Motor kodunda değişen tek dosya `engine/export/__init__.py`. Değişen her dos
 Boş bir klasörde Claude Code'u aç ve şu satırı yapıştır:
 
 ```
-Install the animation-engine skill from github.com/GITHUB_HESAP/animasyon-motoru and check my setup.
+Install the animation-engine skill from github.com/mirza-builds/animasyon-motoru and check my setup.
 ```
 
 Claude depoyu indirir, paketleri kurar ve bilgisayarını kontrol eder. Sonunda bir tablo çıkar: Python, ekran kartı, FFmpeg ve ElevenLabs anahtarı. Son satır uyarı verebilir. Anahtar yalnızca yapay zeka sesi kullanacaksan gerekir. Kurulum bitince Claude Code'da `/animation-engine` yaz.
@@ -31,7 +31,7 @@ Claude depoyu indirir, paketleri kurar ve bilgisayarını kontrol eder. Sonunda 
 Elle kurmak istersen:
 
 ```
-git clone https://github.com/GITHUB_HESAP/animasyon-motoru
+git clone https://github.com/mirza-builds/animasyon-motoru
 cd animasyon-motoru
 bash install.sh                                          # macOS / Linux
 powershell -ExecutionPolicy Bypass -File install.ps1     # Windows

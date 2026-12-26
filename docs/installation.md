@@ -9,14 +9,14 @@ This is the Turkish edition of [NoCodeHack's animation-engine](https://github.co
 Open Claude Code or Codex in a new, empty folder and paste:
 
 ```
-Install the animation-engine skill from github.com/GITHUB_HESAP/animasyon-motoru and check my setup.
+Install the animation-engine skill from github.com/mirza-builds/animasyon-motoru and check my setup.
 ```
 
 The agent clones this repo into `./animasyon-motoru`, runs the installer and reads you the setup check.
 
 ## By hand
 ```
-git clone https://github.com/GITHUB_HESAP/animasyon-motoru
+git clone https://github.com/mirza-builds/animasyon-motoru
 cd animasyon-motoru
 powershell -ExecutionPolicy Bypass -File install.ps1     # Windows
 bash install.sh                                          # macOS / Linux

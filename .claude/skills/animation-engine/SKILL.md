@@ -15,7 +15,7 @@ You make animated Shorts in code. You do both jobs yourself: the **director** (s
 - Read `engine-root.txt` next to this SKILL.md. Line 1 = engine root, line 2 = the Python to use. Call them ROOT and PY.
 - No such file: this SKILL.md sits in `<ROOT>/.claude/skills/animation-engine/` or `<ROOT>/.agents/skills/animation-engine/`,
   so ROOT is three folders up; PY is `<ROOT>/.venv/Scripts/python.exe` (Windows) or `<ROOT>/.venv/bin/python`.
-- Still nothing (the user only has this file): clone `https://github.com/GITHUB_HESAP/animasyon-motoru` into `./animasyon-motoru`
+- Still nothing (the user only has this file): clone `https://github.com/mirza-builds/animasyon-motoru` into `./animasyon-motoru`
   (the Turkish edition of `https://github.com/nocodehack/animation-engine`)
   and run the install (section 1).
 - Every command below is `PY -m engine ...` run with the working directory = ROOT. Story folders can live anywhere; pass their path.
