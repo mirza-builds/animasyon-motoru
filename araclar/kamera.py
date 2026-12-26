@@ -1,7 +1,7 @@
 """Motorun kamera ölçümünü render beklemeden çalıştırır.
 
 Kullanım (depo kökünden):
-    python araclar/kamera.py examples/kayisi
+    python araclar/kamera.py examples/cig
 
 Her sahne için motorun kendi `engine.camera.metrics` fonksiyonunu çağırır ve
 `python -m engine check` ile aynı sınırları kullanır: izole sarsıntı %5'in altında,

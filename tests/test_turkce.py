@@ -56,11 +56,11 @@ class TestTurkce(unittest.TestCase):
 
         from engine.voice import _validate
 
-        duyulan = [[0.1, 0.4, "Adam"], [0.5, 0.9, "don"], [1.0, 1.3, "gecesi"], [1.4, 1.9, "bağırdı"], [2.0, 2.2, "hı"]]
-        kelimeler, fark = hizala(duyulan, 'Adam, don gecesinde "bağırdı." Sonra'.split())
-        self.assertEqual([k["w"] for k in kelimeler], ["Adam,", "don", "gecesinde", '"bağırdı."', "Sonra"])
+        duyulan = [[0.1, 0.4, "Adam"], [0.5, 0.9, "top"], [1.0, 1.3, "atışı"], [1.4, 1.9, "bağırdı"], [2.0, 2.2, "hı"]]
+        kelimeler, fark = hizala(duyulan, 'Adam, top atışında "bağırdı." Sonra'.split())
+        self.assertEqual([k["w"] for k in kelimeler], ["Adam,", "top", "atışında", '"bağırdı."', "Sonra"])
         self.assertEqual((kelimeler[0]["s"], kelimeler[3]["e"], kelimeler[4]["e"]), (0.1, 1.9, 2.2))
-        self.assertEqual(len(fark), 2)  # gecesi/gecesinde ve hı/Sonra: saat kayıttan, yazım senaryodan
+        self.assertEqual(len(fark), 2)  # atışı/atışında ve hı/Sonra: saat kayıttan, yazım senaryodan
         _validate(kelimeler)
 
 

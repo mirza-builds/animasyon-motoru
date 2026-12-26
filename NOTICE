@@ -29,7 +29,11 @@ Changed in this edition:
 
 Added in this edition:
 - araclar/olc.py, araclar/kamera.py, araclar/kendi_sesin.py
-- examples/kayisi/ (scene.py, script.txt, words.json, story.md, README.md)
+- examples/cig/ (scene.py, dag.py, cig.glsl, script.txt, words.json,
+  story.md, README.md, two preview stills). dag.py is adapted from the
+  original examples/avalanche/scene.py and cig.glsl from the original
+  examples/avalanche/slope.glsl, both by NoCodeHack; each file says so
+  in its first lines.
 - tests/test_turkce.py
 
 Every modified file carries a note that says so. The pictures in docs/img,

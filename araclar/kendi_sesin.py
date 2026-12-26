@@ -2,8 +2,8 @@
 
 Kullanım (depo kökünden):
     pip install faster-whisper          (bir kere, .venv içine)
-    python araclar/kendi_sesin.py examples/kayisi kayit.wav
-    python araclar/kendi_sesin.py examples/kayisi kayit.wav --dene     (dosya yazmaz, sadece farkları gösterir)
+    python araclar/kendi_sesin.py examples/cig kayit.wav
+    python araclar/kendi_sesin.py examples/cig kayit.wav --dene     (dosya yazmaz, sadece farkları gösterir)
 
 Klasörde script.txt olmalı. Kelime saatleri kayıttan gelir (faster-whisper, bilgisayarında
 çalışır, ses hiçbir yere gönderilmez). Yazım script.txt'den alınır, böylece altyazıda

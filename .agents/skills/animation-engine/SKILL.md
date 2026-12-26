@@ -115,4 +115,4 @@ This is the Turkish edition of the NoCodeHack engine. With a Turkish-speaking us
   moves under 0.6 units per second inside one shot. No render needed. Run it before every full draft.
 - **Camera check without a render:** `PY araclar/kamera.py stories/<name>` prints the isolated jerk per shot with the same
   limits as `check`.
-- Example: `examples/kayisi` (64 s, 15 shots, Turkish). It has no `voice.mp3`; the user records their own.
+- Example: `examples/cig` (65 s, 18 shots, 14 lines, Turkish): two rival hotels and an avalanche. Its `dag.py` and `cig.glsl` are adapted from `examples/avalanche`. It has no `voice.mp3`; the user records or generates their own.

@@ -1,7 +1,7 @@
 """Film kaç saniye duruyor? Motorun ölçmediği şeyi ölçer: görüntü hikayeye yetişiyor mu.
 
 Kullanım (depo kökünden):
-    python araclar/olc.py examples/kayisi
+    python araclar/olc.py examples/cig
     python araclar/olc.py stories/benim-hikayem --esik 0.6 --en-az 3
 
 Her saniyede kameranın baktığı noktayı hesaplar. Aynı sahnede kalıp bu nokta
