@@ -1,3 +1,8 @@
+# Modified by the Turkish edition (animasyon-motoru), 2026-12-26:
+# _font() reads the optional ENGINE_CAPTION_FONT environment variable (path to a
+# caption font that covers Turkish letters). Unset, behaviour is the same as upstream.
+# Original: NoCodeHack animation-engine, Apache License 2.0 (see LICENSE and NOTICE).
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -9,6 +14,15 @@ from ..core import ease
 
 
 def _font(size):
+    custom = os.environ.get("ENGINE_CAPTION_FONT", "").strip()
+    if custom:
+        # Opt-in: any .ttf/.otf path. Fredoka has no g-breve, s-cedilla or dotted capital I.
+        font = ImageFont.truetype(custom, size)
+        try:
+            font.set_variation_by_name("Bold")
+        except (OSError, ValueError):
+            pass  # a static font, or a variable font without a "Bold" instance
+        return font
     font = ImageFont.truetype(str(Path(__file__).parents[1] / "fonts" / "Fredoka.ttf"), size)
     font.set_variation_by_name("Bold")
     return font
