@@ -899,10 +899,10 @@ shots = [
     ], light="noon", shadow=((-41, 0, 94), 26), sd=0.3),
     Shot("pist", T_ONLARIN, [
         K(T_ONLARIN - 0.4, RW(1.0, 4.2, -3), RW(0.5, 0.3, 20), 56),
-        K(T_PURUZ + 0.3, RW(0.4, 2.3, 13), RW(0.2, 0.2, 34), 54),
+        K(T_PURUZ + 0.9, RW(0.4, 2.3, 13), RW(0.2, 0.2, 34), 54),
         K(T_DOKUN, RW(0.0, 2.0, 30), RW(-1.5, 0.5, 48), 50),
-        K(T_CUNKU, RW(-1.6, 2.4, 43), RW(-5.5, 1.6, 55), 46),
-        K(T_CUNKU + 0.8, RW(-3.4, 2.8, 50), RIV2 + HEAD, 40),
+        K(T_CUNKU - 0.3, RW(-1.6, 2.4, 43), RW(-5.5, 1.6, 55), 46),
+        K(T_DOKUN2, RW(-3.4, 2.8, 50), RIV2 + HEAD, 40),
         K(T_SONRA + 0.3, RW(-3.8, 2.9, 51.5), RIV2 + HEAD, 36),
     ], light="alpine", shadow=((0, -8, 36), 62), sd=0.3),
     Shot("tipi", T_SONRA, [

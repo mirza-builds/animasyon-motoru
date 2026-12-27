@@ -14,7 +14,7 @@ Bu depo, [NoCodeHack'in animation-engine projesinin](https://github.com/nocodeha
 | Kendi sesin | Kaydını senaryoya hizalar, `voice.mp3` ve `words.json` yazar. Bilgisayarında çalışır, ses bir yere gönderilmez. | `araclar/kendi_sesin.py` |
 | Duruş ölçümü | Filmin kaç saniye durduğunu sayar. Render gerekmez. | `araclar/olc.py` |
 | Kamera ölçümü | Motorun kamera sarsıntısı ölçümünü render beklemeden çalıştırır. | `araclar/kamera.py` |
-| Çığ örneği | İki rakip otelin hikayesi: 65 saniye, 18 sahne, 14 satır. Sahne kodu, metin ve kelime saatleri. | `examples/cig/` |
+| Çığ örneği | İki rakip otelin hikayesi: 75 saniye, 18 sahne, 14 satır. Sahne kodu, metin ve kelime saatleri. | `examples/cig/` |
 
 Motor kodunda değişen tek dosya `engine/export/__init__.py`. Değişen her dosyanın başında bunu söyleyen bir not var. Tam liste [NOTICE](NOTICE) dosyasında.
 

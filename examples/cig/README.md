@@ -1,10 +1,10 @@
 # Çığ örneği
 
-65 saniyelik bir Short. Vadinin iki yakasında iki rakip otel var. 18 sahne, 17 kesme, 14 satır, 160 kelime. Bu klasör Türkçe sürümün kendi örneği, özgün motorda yok.
+75 saniyelik bir Short. Vadinin iki yakasında iki rakip otel var. 18 sahne, 17 kesme, 14 satır, 163 kelime. Bu klasör Türkçe sürümün kendi örneği, özgün motorda yok.
 
 ![Filmin ilk 18 saniyesi, saniyede bir kare](onizleme-1.jpg)
 
-![36. saniyeden 53. saniyeye: tipi, tek dönüş, çığ, baca](onizleme-2.jpg)
+![37. saniyeden 54. saniyeye: tipi, tek dönüş, çığ, baca](onizleme-2.jpg)
 
 ## Klasörde ne var
 
@@ -18,7 +18,7 @@
 
 ## Ses dosyası yok, sesi sen kaydet ya da üret
 
-Klasörde `voice.mp3` yok. `words.json` içindeki saatler geçici bir bilgisayar sesinden alındı. Cümle başları ve sonları ölçüldü, cümle içindeki kelime saatleri harf sayısına göre tahmin edildi. Tek kare almak ve ölçüm yapmak için bu yeter. Video çıkarmak için ses gerekir. İki yol var.
+Klasörde `voice.mp3` yok. `words.json` içindeki saatler videodaki ses kaydından alındı: metni kendi sesimle okudum, araç her kelimenin saatini çıkardı. Tek kare almak ve ölçüm yapmak için bu yeter. Video çıkarmak için ses gerekir. İki yol var.
 
 Kendi sesin:
 
@@ -56,16 +56,18 @@ Motorun kendi altyazısını istiyorsan `scene.py` içindeki `_renderer.caption 
 
 ## Ölçüm sonuçları
 
-Geçici sesle, Apple M2 işlemcili bir MacBook'ta:
+Videodaki ses kaydıyla, Apple M2 işlemcili bir MacBook'ta:
 
 | Ölçüm | Sonuç |
 | --- | --- |
 | `araclar/kamera.py` | 18 sahnenin 18'i geçti |
-| `araclar/olc.py` | 3 saniye duruş, 51-54 sn, `araba1` sahnesi |
+| `araclar/olc.py` | 3 saniye duruş, 60-63 sn, `araba1` sahnesi |
 | `python -m engine check` | 36 satır geçti, 0 kaldı. Ayak kayması en çok 0,002 piksel |
-| Taslak render, 540x960 | 1958 kare, 78 ile 81 saniye |
+| Taslak render, 540x960 | 2251 kare, 130 ile 136 saniye (o sırada bilgisayarda başka işler de çalışıyordu) |
 
 İlk üç sürümde `sel` sahnesinin kamerası kaldı: izole sarsıntı %15,86, sonra %19,83. Dördüncü sürümde dört kamera noktası tek bir çizgiye eşit aralıkla dizildi ve sonuç %1,36 oldu.
+
+Ses kaydı gelince saatler değişti ve bu kez `pist` sahnesi kaldı: %5,65. Üç kamera noktasının saati kaydırıldı, sonuç %0,26 oldu. `sel` sahnesi bu sesle %0,59.
 
 ## Zayıf kalan yerler
 
@@ -73,4 +75,4 @@ Geçici sesle, Apple M2 işlemcili bir MacBook'ta:
 - Ahşap otelin arkasındaki küçük kar seli bir toz bulutu. Yerde kar kütlesi akmıyor.
 - Tipi sahneleri gri ve düz.
 - Top ateşlenince namlu alevi 2-3 kare boyunca ekranın çoğunu beyaza boyuyor.
-- 51-54 saniye arası yavaş: sürücü tavanı süpürürken kamera çok az ilerliyor.
+- 60-63 saniye arası yavaş: sürücü tavanı süpürürken kamera çok az ilerliyor.
